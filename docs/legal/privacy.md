@@ -8,7 +8,7 @@ nav_exclude: true
 
 **Last updated:** November 13, 2026
 
-Agent Helm is a free, MIT-licensed developer workflow plugin maintained by Myo Win Thein ([myowinthein on GitHub](https://github.com/myowinthein)), based in Thailand. This notice covers the plugin, its documentation site and project correspondence.
+Agent Helm is a free, MIT-licensed developer workflow plugin maintained by Myo Win Thein ([myowinthein on GitHub](https://github.com/myowinthein)). This notice covers the plugin, its documentation site and project correspondence.
 
 ## Using the plugin
 
@@ -28,7 +28,7 @@ If you email me or participate on GitHub, your submission can include your name,
 
 Project email uses Gmail, covered by [Google's Privacy Policy](https://policies.google.com/privacy). My intended manual practice is to review and reply to project messages, address the issue, then delete resolved support emails and close resolved GitHub issues. Closing an issue does not delete its public contents. Contributions can remain in repository history and copies made by others.
 
-Removing a message from my mailbox or a repository does not guarantee removal of provider-held records or other people's copies. Providers' own policies describe their retention, security and international processing. Their services may process information outside Thailand.
+Removing a message from my mailbox or a repository does not guarantee removal of provider-held records or other people's copies. GitHub and Google may process information internationally. Their privacy policies describe their retention, security and processing practices.
 
 ## Audience, requests and updates
 
