@@ -53,7 +53,9 @@ Terms, refund policies and EULAs need your request or an existing approved polic
 
 ## Draft from confirmed facts
 
-Existing approved clauses, locations and language are preserved unless you agree to a replacement. Essential missing facts are asked together; there is no standard home-address intake or worldwide clearance process.
+Legal keeps approved clauses, language, file formats and established URLs for existing documents. It asks essential questions together and uses the site's conventions to propose where new files belong.
+
+Legal prefers Markdown for new documents. When the site can render it, one Markdown file produces a readable HTML page. A page linked from the site uses its shared layout. A page intended for direct sharing outside the site's navigation uses the same theme and a text link back.
 
 Legal starts from local and supplied evidence. Online legal, provider or store research needs your explicit request or agreed scope. Unverified external requirements remain identified limits, and indispensable missing evidence keeps the affected conclusion pending.
 
@@ -65,7 +67,7 @@ A known material gap holds the affected document while other complete drafts may
 
 ## Review before writing
 
-For existing documents, you see a diff and the clean proposed result for affected passages. Each new document appears once in full. Proposed dates, removals and record/commit effects are shown before any document write.
+For existing documents, you see a diff and the clean proposed result for affected passages. Each new document appears once in full. For web pages, the preview includes the intended URL and layout. It also shows proposed dates, removals and record and commit effects before any document write.
 
 Choose **Write and commit** or **Cancel**. You can type exact corrections, select particular files or request **write without committing**. That draft-only request leaves files proposed for removal untouched and does not advance assessment dates or source records. Cancel leaves pending document changes unapplied; earlier approved work or verified record repairs remain preserved.
 

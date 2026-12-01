@@ -66,7 +66,13 @@ The default review uses local and supplied evidence without researching provider
 
 A concrete material omission holds the affected draft until it can be resolved. Other complete documents may proceed. This differs from declaring an entire project legally insufficient when no such assessment was made.
 
-The drafts explain what the implementation and confirmed policy support. They do not establish compliance, add missing consent controls or publish a legal route automatically. Those integration changes have their own scope.
+### How legal pages appear on your site
+
+Legal traces each existing page to its editable source and keeps that format and URL. For a new page, it prefers Markdown and uses the site's existing renderer to produce HTML. An existing HTML template covers sites that publish HTML directly. A project without a web publishing path gets a Markdown document and a note about the work needed to put it online.
+
+For example, a privacy notice linked from a docs site's footer belongs in the normal page layout. The notice fills the main content area, with the site's header, footer and sidebar around it. A notice meant to be shared directly from a portfolio can use a simpler page in the same theme, with **← Back to portfolio** above the title. Either layout can be opened at its own URL. A clear title, section headings and readable line width help visitors find what they need.
+
+The preview shows the source path, intended URL and layout. If you request a route, layout or navigation change, you'll see the exact supporting file changes in the same review. Legal checks the rendered page with the site's local build or preview when available. Consent changes and publication have their own scope.
 
 <span id="review-before-committing"></span>
 
