@@ -230,12 +230,9 @@ figure.highlight > button[aria-busy="true"] {
   .footer-link-group {
     display: flex;
     flex-wrap: wrap;
-    gap: $sp-1 $sp-4;
-  }
-
-  .footer-legal-links {
     margin-inline-start: auto;
     justify-content: flex-end;
+    gap: $sp-1 $sp-4;
   }
 
   a {
