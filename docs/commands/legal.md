@@ -57,6 +57,8 @@ Legal keeps approved clauses, language, file formats and established URLs for ex
 
 Legal prefers Markdown for new documents. When the site can render it, one Markdown file produces a readable HTML page. A page linked from the site uses its shared layout. A page intended for direct sharing outside the site's navigation uses the same theme and a text link back.
 
+Requested web integration reuses the site's components and link styles, with consistent back-link placement. Longer documents can have a contents menu that tracks your section and adapts to smaller screens. Short pages need no extra navigation.
+
 Legal starts from local and supplied evidence. Online legal, provider or store research needs your explicit request or agreed scope. Unverified external requirements remain identified limits, and indispensable missing evidence keeps the affected conclusion pending.
 
 <span id="handle-gaps-precisely"></span>

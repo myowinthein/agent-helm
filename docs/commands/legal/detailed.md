@@ -72,7 +72,11 @@ Legal traces each existing page to its editable source and keeps that format and
 
 For example, a privacy notice linked from a docs site's footer belongs in the normal page layout. The notice fills the main content area, with the site's header, footer and sidebar around it. A notice meant to be shared directly from a portfolio can use a simpler page in the same theme, with **← Back to portfolio** above the title. Either layout can be opened at its own URL. A clear title, section headings and readable line width help visitors find what they need.
 
-The preview shows the source path, intended URL and layout. If you request a route, layout or navigation change, you'll see the exact supporting file changes in the same review. Legal checks the rendered page with the site's local build or preview when available. Consent changes and publication have their own scope.
+Shared components keep the legal page's header, footer and navigation in step with the rest of the site. A back link lines up with the document content, with consistent space before the title across legal pages. Its colors and interaction states follow the site. If it uses an underline, the line stays beneath the text label rather than extending under the arrow.
+
+Longer documents can benefit from an “On this page” menu. On desktop, it starts alongside the back link, or the title when there is no back link, and keeps the current section visible as you scroll. A short viewport must still let you reach every menu item; narrow screens can use a compact or collapsible menu. The current item follows the site's hover treatment while retaining a clear location cue, such as an existing section marker. Keyboard focus remains visible separately. This does not impose one palette, background highlight or sidebar on every project, and short documents may need only headings.
+
+The preview shows the source path, intended URL and layout. If you request a route, layout or navigation change, you'll see the exact supporting file changes in the same review. Legal checks the rendered page with the site's local build or preview when available, including affected back links and section navigation across screen sizes, themes and keyboard use. Existing pages keep their layout unless you request a change. Consent changes and publication have their own scope.
 
 <span id="review-before-committing"></span>
 
