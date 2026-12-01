@@ -1,9 +1,13 @@
 <p class="footer-links text-small mb-0">
-  <a href="{{ '/docs/known-issues.html' | relative_url }}"{% if page.url == '/docs/known-issues.html' %} aria-current="page"{% endif %}>Known issues</a>
-  <a href="https://github.com/myowinthein/agent-helm/issues/new/choose">Report an issue</a>
-  <a href="{{ '/docs/legal/privacy.html' | relative_url }}"{% if page.url == '/docs/legal/privacy.html' %} aria-current="page"{% endif %}>Privacy Notice</a>
-  <a href="{{ '/docs/legal/disclaimer.html' | relative_url }}"{% if page.url == '/docs/legal/disclaimer.html' %} aria-current="page"{% endif %}>Disclaimer</a>
-  <a href="https://github.com/myowinthein/agent-helm/blob/main/LICENSE">MIT License</a>
+  <span class="footer-link-group">
+    <a href="{{ '/docs/known-issues.html' | relative_url }}"{% if page.url == '/docs/known-issues.html' %} aria-current="page"{% endif %}>Known issues</a>
+    <a href="https://github.com/myowinthein/agent-helm/issues/new/choose">Report an issue</a>
+  </span>
+  <span class="footer-link-group">
+    <a href="{{ '/docs/legal/privacy.html' | relative_url }}"{% if page.url == '/docs/legal/privacy.html' %} aria-current="page"{% endif %}>Privacy Notice</a>
+    <a href="{{ '/docs/legal/disclaimer.html' | relative_url }}"{% if page.url == '/docs/legal/disclaimer.html' %} aria-current="page"{% endif %}>Disclaimer</a>
+    <a href="https://github.com/myowinthein/agent-helm/blob/main/LICENSE">MIT License</a>
+  </span>
 </p>
 <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>
   <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
