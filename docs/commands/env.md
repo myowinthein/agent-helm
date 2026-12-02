@@ -18,9 +18,9 @@ Use env when environment settings or Git ignore rules have become hard to trust.
 flowchart TD
   Gate{"Ready for the requested route?"} -->|No| Stop["Report the blocker and stop"]
   Gate -->|Yes| Audit
-  Audit["Review configuration and ignore rules"] --> Plan["Review fixes or a template"]
+  Audit["Review configuration and ignore rules"] --> Plan["Review fixes, a template or requested checks"]
   Plan --> Approve{"Apply the shown plan?"}
-  Approve -->|Yes| Apply["Apply and verify selected changes"]
+  Approve -->|Yes| Apply["Apply selected work<br/>and verify results"]
   Approve -->|Not now| Report["Keep findings for follow-up"]
 ```
 
@@ -38,11 +38,13 @@ If a prerequisite is missing or safe inspection cannot be completed, env reports
 
 | Area | Typical questions |
 |---|---|
-| Configuration use | Which keys are required, missing or apparently unused? |
-| Values and syntax | Are there credible exposures, hardcoded settings or loader-specific problems? |
-| Git protection | Are private files protected, or are ignore rules hiding files the project needs? |
+| Configuration use | Which keys are required, missing or apparently unused? Where is each environment's configuration maintained? |
+| Values and syntax | Are there credible exposures, hardcoded settings or loader-specific problems? Which settings reach distributed output? |
+| Local protection | Are private files readable only by their intended users? Are Git ignore rules protecting or hiding the right files? |
 
-The audit follows actual services and configuration layers. An override need not repeat every baseline key, and externally supplied settings need not appear in an `.env` file. Existing safe templates are also checked for stale, duplicated or misleading guidance. The report shows numbered issues with short explanations and readable diffs, rather than a checklist of passed checks. Paths, key names and uncertainty remain visible without exposing values.
+The audit follows actual services and configuration layers, distinguishing the maintained source from overrides and generated copies. One production setting can serve several build consumers without a duplicate local production file; development values can intentionally differ. Public browser identifiers remain visible after moving into env. Existing safe templates are also checked for stale, duplicated or misleading guidance.
+
+The report shows numbered issues with short explanations and readable diffs, rather than a checklist of passed checks. Paths, key names and uncertainty remain visible without exposing values.
 
 ## Choose the fixes
 
@@ -52,7 +54,9 @@ Recommendations weigh the issue's current or conditional impact, expected benefi
 
 A separate scope question is needed only when the plan depends on your answer. Source/templates, local-only work and external setup stay distinct; templates use placeholders and edits preserve configuration meaning. Skip makes no changes for the current review and preserves any earlier verified work.
 
-Template cleanup is proposed before editing and preserves useful comments and safe defaults. A missing source reference alone does not prove a key can be removed; optional wording improvements stay separate from runtime and secret findings.
+Template cleanup preserves useful comments and safe defaults. A missing source reference alone does not prove a key can be removed: bootstrap tools and older deployments may still need it. Removal plans keep replacement configuration available until the affected consumers are verified or explicitly confirmed ready.
+
+You can separately authorize provider or runtime checks with named targets and effects. These are optional checks, not extra issue counts. A hosted key that cannot be read stays unverified; an unexpected difference does not trigger automatic synchronization. Verification-only work creates no source commit.
 
 **Untracking needs separate approval.** It keeps the local file, but other clean copies may disappear when collaborators update. Moving or untracking a secret does not revoke it or erase its history.
 
@@ -60,4 +64,4 @@ Template cleanup is proposed before editing and preserves useful comments and sa
 
 You get verified changes and remaining follow-up. Operational env contents are never staged; tracked or managed env files remain report-only. Approved ignored, untracked env edits stay local.
 
-The audit does not start the app or contact services. Static checks cannot prove credentials work or a deployment is ready. Work finishes on the same branch; use [ship](ship.html) separately to publish source changes.
+The default audit does not start the app or contact services. Approved provider, build and functional checks are reported separately, with their tested targets and limits. Messages, migrations, provisioning and deployment retain their own explicit authorization. Work finishes on the same branch; use [ship](ship.html) separately to publish source changes.
