@@ -10,13 +10,13 @@ permalink: /
 
 Take the helm.
 
-<img src="https://myowinthein.github.io/agent-helm/docs/images/banner.jpg" alt="agent-helm" width="600" height="400">
+<img src="https://agent-helm.myowin.dev/docs/images/banner.jpg" alt="agent-helm" width="600" height="400">
 
 Agent Helm is a workflow plugin for developers using Claude or Codex.
 
 It helps you keep project context between sessions and handle recurring development tasks consistently. Reusable workflows guide your agent as it improves code, tests and interfaces, maintains documentation and configuration, publishes reviewed changes and preserves older projects.
 
-[Documentation site](https://myowinthein.github.io/agent-helm/)
+[Documentation site](https://agent-helm.myowin.dev/)
 
 ## Why I built this
 
@@ -26,7 +26,7 @@ I found myself explaining the project in every new session, giving instructions 
 
 That’s why I built Agent Helm. I wanted an assistant for working with my agents across different kinds of projects, so I could spend more time building and less time explaining the same things again.
 
-You can install Agent Helm in Claude or Codex by following the [setup guide](https://myowinthein.github.io/agent-helm/docs/setup/).
+You can install Agent Helm in Claude or Codex by following the [setup guide](https://agent-helm.myowin.dev/docs/setup/).
 
 ## When I use it
 
@@ -34,7 +34,7 @@ Agent Helm has eleven commands that I use at different points during project dev
 
 ### Log
 
-When agents need project context, I want useful instructions waiting in `AGENTS.md` and `CLAUDE.md`. I use log to [keep that shared context up to date](https://myowinthein.github.io/agent-helm/docs/commands/log.html), so I spend less time explaining the project in each new session.
+When agents need project context, I want useful instructions waiting in `AGENTS.md` and `CLAUDE.md`. I use log to [keep that shared context up to date](https://agent-helm.myowin.dev/docs/commands/log.html), so I spend less time explaining the project in each new session.
 
 ```text
 Codex → $log    Claude → /log
@@ -44,17 +44,17 @@ It reviews the project and existing instructions, then proposes updates to setup
 
 ### Adopt
 
-I want agents to follow the same working rules across sessions. I use adopt to [add or update those rules](https://myowinthein.github.io/agent-helm/docs/commands/adopt.html) for both Claude and Codex, instead of repeating how I want them to work.
+I want agents to follow the same working rules across sessions. I use adopt to [add or update those rules](https://agent-helm.myowin.dev/docs/commands/adopt.html) for both Claude and Codex, instead of repeating how I want them to work.
 
 ```text
 Codex → $adopt    Claude → /adopt
 ```
 
-It compares existing and bundled rules, then installs the shared local copies I approve. [Git](https://myowinthein.github.io/agent-helm/docs/rules/git.html) and [Safety](https://myowinthein.github.io/agent-helm/docs/rules/safety.html) stay paired for commits, publishing and consequential actions. I can also choose [Writing](https://myowinthein.github.io/agent-helm/docs/rules/writing.html) for clear prose, [Design](https://myowinthein.github.io/agent-helm/docs/rules/design.html) for responsive, accessible interfaces without repetitive AI patterns, and [Interaction](https://myowinthein.github.io/agent-helm/docs/rules/interaction.html) for predictable controls, feedback and preferences. Plugin updates leave these copies unchanged until I review an update through adopt.
+It compares existing and bundled rules, then installs the shared local copies I approve. [Git](https://agent-helm.myowin.dev/docs/rules/git.html) and [Safety](https://agent-helm.myowin.dev/docs/rules/safety.html) stay paired for commits, publishing and consequential actions. I can also choose [Writing](https://agent-helm.myowin.dev/docs/rules/writing.html) for clear prose, [Design](https://agent-helm.myowin.dev/docs/rules/design.html) for responsive, accessible interfaces without repetitive AI patterns, and [Interaction](https://agent-helm.myowin.dev/docs/rules/interaction.html) for predictable controls, feedback and preferences. Plugin updates leave these copies unchanged until I review an update through adopt.
 
 ### Env
 
-As a project grows, its `.env` and `.gitignore` files can fall behind the code. I use env to [review configuration and Git ignore rules](https://myowinthein.github.io/agent-helm/docs/commands/env.html), so required settings are clearer and private files have appropriate protection.
+As a project grows, its `.env` and `.gitignore` files can fall behind the code. I use env to [review configuration and Git ignore rules](https://agent-helm.myowin.dev/docs/commands/env.html), so required settings are clearer and private files have appropriate protection.
 
 ```text
 Codex → $env    Claude → /env
@@ -64,7 +64,7 @@ It checks configuration use, possible secret exposure and ignore rules, then app
 
 ### Test
 
-As a project grows, I want tests that protect its important behaviour and stay useful as the code changes. I use test to [find missing protection and maintain existing tests](https://myowinthein.github.io/agent-helm/docs/commands/test.html).
+As a project grows, I want tests that protect its important behaviour and stay useful as the code changes. I use test to [find missing protection and maintain existing tests](https://agent-helm.myowin.dev/docs/commands/test.html).
 
 ```text
 Codex → $test    Claude → /test
@@ -74,7 +74,7 @@ It can review the whole project or follow changes since an earlier assessment, t
 
 ### Refactor
 
-After working with agents for a while, code can become harder to follow and maintain. I use refactor to [find worthwhile improvements](https://myowinthein.github.io/agent-helm/docs/commands/refactor.html) while keeping the behaviour I already rely on.
+After working with agents for a while, code can become harder to follow and maintain. I use refactor to [find worthwhile improvements](https://agent-helm.myowin.dev/docs/commands/refactor.html) while keeping the behaviour I already rely on.
 
 ```text
 Codex → $refactor    Claude → /refactor
@@ -84,7 +84,7 @@ It reviews code changes, the whole project or saved findings, then explains each
 
 ### Polish
 
-When a page, component or document feels inconsistent, I use polish to [review its wording, appearance and behavior](https://myowinthein.github.io/agent-helm/docs/commands/polish.html), so I can improve the experience while keeping the project's style.
+When a page, component or document feels inconsistent, I use polish to [review its wording, appearance and behavior](https://agent-helm.myowin.dev/docs/commands/polish.html), so I can improve the experience while keeping the project's style.
 
 ```text
 Codex → $polish    Claude → /polish
@@ -94,7 +94,7 @@ It discovers relevant Writing, Design and Interaction rules and custom standards
 
 ### Manifest
 
-The README helps people decide whether a project fits their needs and how to get started. I use manifest to [create or maintain that introduction](https://myowinthein.github.io/agent-helm/docs/commands/manifest.html), so it reflects the project as it changes.
+The README helps people decide whether a project fits their needs and how to get started. I use manifest to [create or maintain that introduction](https://agent-helm.myowin.dev/docs/commands/manifest.html), so it reflects the project as it changes.
 
 ```text
 Codex → $manifest    Claude → /manifest
@@ -104,7 +104,7 @@ It checks README claims against the project and proposes updates for me to revie
 
 ### Legal
 
-When a project needs to explain how it handles data or what terms apply, I use legal to [prepare and maintain the relevant documents](https://myowinthein.github.io/agent-helm/docs/commands/legal.html). I want drafts grounded in what the project actually does.
+When a project needs to explain how it handles data or what terms apply, I use legal to [prepare and maintain the relevant documents](https://agent-helm.myowin.dev/docs/commands/legal.html). I want drafts grounded in what the project actually does.
 
 ```text
 Codex → $legal    Claude → /legal
@@ -114,17 +114,17 @@ It reviews source, existing documents and confirmed facts, then asks essential m
 
 ### Normalize
 
-Consistent commit messages make a project’s history easier to follow. I use normalize to [review and correct those messages](https://myowinthein.github.io/agent-helm/docs/commands/normalize.html) when they no longer explain the changes clearly or follow the project’s conventions.
+Consistent commit messages make a project’s history easier to follow. I use normalize to [review and correct those messages](https://agent-helm.myowin.dev/docs/commands/normalize.html) when they no longer explain the changes clearly or follow the project’s conventions.
 
 ```text
 Codex → $normalize    Claude → /normalize
 ```
 
-It offers read-only review or coordinates readiness for a rewrite, then proposes exact messages and their branch, tag and commit-ID effects. After my rewrite approval, it verifies a backup outside the checkout, rewrites all affected local branches and checks the result. Tags stay fixed; other clones need coordination. [Ship](https://myowinthein.github.io/agent-helm/docs/commands/ship.html#publish-normalized-history) handles later publication with separate approval.
+It offers read-only review or coordinates readiness for a rewrite, then proposes exact messages and their branch, tag and commit-ID effects. After my rewrite approval, it verifies a backup outside the checkout, rewrites all affected local branches and checks the result. Tags stay fixed; other clones need coordination. [Ship](https://agent-helm.myowin.dev/docs/commands/ship.html#publish-normalized-history) handles later publication with separate approval.
 
 ### Ship
 
-Publishing changes involves checks and decisions that are easy to miss when handled differently each time. I use ship to [follow a consistent publication process](https://myowinthein.github.io/agent-helm/docs/commands/ship.html), with a clear view of what I am approving.
+Publishing changes involves checks and decisions that are easy to miss when handled differently each time. I use ship to [follow a consistent publication process](https://agent-helm.myowin.dev/docs/commands/ship.html), with a clear view of what I am approving.
 
 ```text
 Codex → $ship    Claude → /ship
@@ -134,13 +134,13 @@ It reviews changes and destinations, runs required checks, then pushes or opens 
 
 ### Archive
 
-Old projects can become difficult to run as tools change and setup details are forgotten. I use archive to [prepare a recovery kit](https://myowinthein.github.io/agent-helm/docs/commands/archive.html) that preserves useful source, setup and data for returning to the project later.
+Old projects can become difficult to run as tools change and setup details are forgotten. I use archive to [prepare a recovery kit](https://agent-helm.myowin.dev/docs/commands/archive.html) that preserves useful source, setup and data for returning to the project later.
 
 ```text
 Codex → $archive    Claude → /archive
 ```
 
-We agree what I need to recover. It then reviews the project, helps restore and freeze the setup, and prepares useful API materials and recovery instructions. I approve each phase’s report and its planned operations. It records the local kit’s recovery limits. I use [ship](https://myowinthein.github.io/agent-helm/docs/commands/ship.html#publish-an-archive-backup) separately to approve and verify a private backup.
+We agree what I need to recover. It then reviews the project, helps restore and freeze the setup, and prepares useful API materials and recovery instructions. I approve each phase’s report and its planned operations. It records the local kit’s recovery limits. I use [ship](https://agent-helm.myowin.dev/docs/commands/ship.html#publish-an-archive-backup) separately to approve and verify a private backup.
 
 <span id="help-me-improve-it"></span>
 

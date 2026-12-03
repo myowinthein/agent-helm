@@ -10,12 +10,11 @@ const root = resolve(process.env.HELM_DOCS_SITE || resolve(dirname(fileURLToPath
 const mime = { html:'text/html',css:'text/css',js:'text/javascript',json:'application/json',svg:'image/svg+xml',jpg:'image/jpeg' };
 const { server, origin } = await listenOnLoopback(staticFiles(root, {
  rewrite: pathname => {
-  const site = pathname.replace(/^\/agent-helm\//, '/');
-  return site.endsWith('/') ? `${site}index.html` : site;
+  return pathname.endsWith('/') ? `${pathname}index.html` : pathname;
  },
  contentType: path => mime[path.split('.').at(-1)] || 'application/octet-stream'
 }));
-const pageUrl=path=>`${origin}/agent-helm/${path}`;
+const pageUrl=path=>`${origin}/${path}`;
 const background=expected=>page=>page.waitForFunction(expected=>{
   const color=getComputedStyle(document.body).backgroundColor;
   return expected==='dark'?color==='rgb(39, 38, 43)':color==='rgb(255, 255, 255)';
@@ -35,7 +34,10 @@ async function checkThemeFeedback(page) {
   const box=el.getBoundingClientRect(),v=visualViewport;
   return !el.getClientRects().length||box.bottom<=v.offsetTop||box.top>=v.offsetTop+v.height||box.right<=v.offsetLeft||box.left>=v.offsetLeft+v.width;
  });
- if(offscreen){assert(await status.isHidden(),'Theme feedback remained visible without its dropdown');return;}
+ if(offscreen){
+  await status.waitFor({state:'hidden',timeout:1000});
+  return;
+ }
  assert(await status.isVisible(),'Theme feedback is hidden');
  assert(await status.evaluate(el=>{
   const box=el.getBoundingClientRect(),viewport=window.visualViewport;
@@ -479,7 +481,7 @@ try {
   const full=page.locator('.diagram-viewer__image');const canvas=page.locator('.diagram-viewer__canvas');const back=page.getByRole('link',{name:'Back to guide',exact:true});
   assert.equal(await full.getAttribute('src'),source);assert((await full.boundingBox()).width>=authoredWidth-1,'Viewer shrinks labels to fit the phone');
   await background(scheme)(page);
-  assert.equal(await back.getAttribute('href'),`/agent-helm/docs/commands/log/detailed.html#${anchor}`);
+  assert.equal(await back.getAttribute('href'),`/docs/commands/log/detailed.html#${anchor}`);
   const placement=await full.evaluate(el=>{const box=el.getBoundingClientRect(),canvas=el.parentElement,padding=parseFloat(getComputedStyle(canvas).paddingLeft);return {left:box.left,right:box.right,available:canvas.clientWidth,width:box.width,padding};});
   if(width===1280)assert(Math.abs(placement.left-(placement.available-placement.width)/2)<1,'Fitting diagram is not horizontally centered');
   else assert(Math.abs(placement.left-placement.padding)<1,'Wide diagram clips its left edge');
@@ -1078,7 +1080,7 @@ try {
   await setup.focus();await page.keyboard.press('Enter');await page.waitForURL(pageUrl('docs/setup/'));
   if(width<800)await page.locator('#menu-button').click();
   const current=page.locator('#site-nav').getByRole('link',{name:'Setup',exact:true});
-  assert.equal(await current.getAttribute('href'),'/agent-helm/docs/setup/');
+  assert.equal(await current.getAttribute('href'),'/docs/setup/');
   assert.equal(await current.getAttribute('aria-expanded'),'true');
   await current.focus();await page.keyboard.press('ArrowLeft');assert.equal(await current.getAttribute('aria-expanded'),'false');
   await page.goto(pageUrl('docs/commands/ship/detailed.html'));
@@ -1122,7 +1124,7 @@ try {
   await title.evaluate(el=>el.style.removeProperty('font-family'));
   const label=(await version.textContent()).trim();
   const release=`https://github.com/myowinthein/agent-helm/releases/tag/${label}`;
-  assert.equal(await title.getAttribute('href'),'/agent-helm/');
+  assert.equal(await title.getAttribute('href'),'/');
   assert.equal(await version.getAttribute('href'),release);
   assert.equal(await version.getAttribute('target'),null);
   assert(await version.evaluate(a=>getComputedStyle(a,'::after').maskImage.includes('external-link.svg')));

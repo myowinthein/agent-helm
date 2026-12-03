@@ -5,9 +5,10 @@ require "yaml"
 require_relative "guide_pairs"
 
 root = Pathname(__dir__).parent.parent
-base = YAML.safe_load_file(root.join("docs/_config.yml")).fetch("baseurl")
+config = YAML.safe_load_file(root.join("docs/_config.yml"))
+base = config.fetch("baseurl")
 overviews = GuidePairs.overviews(root)
-repository = base.delete_prefix("/")
+repository = config.fetch("repository").split("/").last
 raise "No paired topics found" if overviews.empty?
 
 overviews.each do |source, data|

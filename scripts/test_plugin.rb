@@ -22,7 +22,7 @@ HelmValidation.check(HelmValidation.read(root.join("README.md")).match?(/^# Agen
 HelmValidation.check(HelmValidation.frontmatter(root.join("README.md")).fetch("description") == YAML.safe_load_file(root.join("docs/_config.yml")).fetch("description"),
                      "README description must exactly copy the site summary in docs/_config.yml")
 HelmValidation.check(manifest.fetch("icon") == "./assets/icon.svg", "Claude must reference the shared SVG icon")
-HelmValidation.check(HelmValidation.read(root.join("README.md")).include?('src="https://myowinthein.github.io/agent-helm/docs/images/banner.jpg"'), "README banner must use the renamed project URL")
+HelmValidation.check(HelmValidation.read(root.join("README.md")).include?('src="https://agent-helm.myowin.dev/docs/images/banner.jpg"'), "README banner must use the documentation site URL")
 
 Dir.mktmpdir("helm-package-") do |temp|
   installation = Pathname(temp).join("installed plugin")

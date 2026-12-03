@@ -537,7 +537,7 @@ figure.highlight > button[aria-busy="true"] {
 
 // The README uses absolute documentation URLs so it also works on GitHub.
 // Keep those internal, and let Just the Docs supply its existing sidebar icon.
-$helm-docs-url: "https://myowinthein.github.io/agent-helm";
+$helm-docs-url: "https://agent-helm.myowin.dev";
 
 a:is([href^="https://"], [href^="http://"]):not(
   .external,
