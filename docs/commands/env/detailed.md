@@ -77,6 +77,12 @@ Large reports start with a compact numbered index and show full explanations and
 
 Templates are optional. Env proposes one only when it serves the selected work, rather than treating every missing `.env.example` as an error. Existing safe templates are assessed for their actual setup purpose, not just missing keys. Stale instructions, repeated explanations or examples from an unrelated service can receive a specific correction, consolidation or removal proposal in the same plan. Useful comments, safe defaults and established placeholder conventions remain in place.
 
+When a maintained project guide already explains setup, a service heading and a direct link to its relevant section can replace repeated instructions above the variables. Short inline comments still help with material details the guide does not cover. Without a suitable guide, the template retains the concise setup instructions readers need.
+
+An existing template can be renamed to `.env.example` when that makes setup clearer; deliberate service- or mode-specific names can still serve their purpose. A proposed rename checks loader behavior, competing paths and Git protection, and includes permitted README/setup-reference updates. References owned outside env's scope are identified for follow-up.
+
+You can explicitly request the same comment cleanup in existing ignored, untracked local env files with a known loader. The approved edits preserve their keys, values, loading behavior and permissions, and stay outside commits.
+
 A key with no reference found is not automatically obsolete: deployment, external providers or dynamic configuration may still consume it. Unknown purpose remains an explicit uncertainty. Optional wording improvements are reported separately from confirmed configuration or secret problems, and template review does not expose operational values.
 
 ## Preserve configuration meaning

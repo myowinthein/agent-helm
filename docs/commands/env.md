@@ -54,7 +54,9 @@ Recommendations weigh the issue's current or conditional impact, expected benefi
 
 A separate scope question is needed only when the plan depends on your answer. Source/templates, local-only work and external setup stay distinct; templates use placeholders and edits preserve configuration meaning. Skip makes no changes for the current review and preserves any earlier verified work.
 
-Template cleanup preserves useful comments and safe defaults. A missing source reference alone does not prove a key can be removed: bootstrap tools and older deployments may still need it. Removal plans keep replacement configuration available until the affected consumers are verified or explicitly confirmed ready.
+Template cleanup preserves useful comments and safe defaults. Where a maintained setup guide covers the instructions, short service headings and direct section links keep examples easier to read. A template rename can be proposed when it makes setup clearer, with related reference updates. You can also explicitly request comment cleanup in eligible local env files; those edits stay local and preserve their values.
+
+A missing source reference alone does not prove a key can be removed: bootstrap tools and older deployments may still need it. Removal plans keep replacement configuration available until the affected consumers are verified or explicitly confirmed ready.
 
 You can separately authorize provider or runtime checks with named targets and effects. These are optional checks, not extra issue counts. A hosted key that cannot be read stays unverified; an unexpected difference does not trigger automatic synchronization. Verification-only work creates no source commit.
 
