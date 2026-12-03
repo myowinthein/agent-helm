@@ -79,7 +79,7 @@ Templates are optional. Env proposes one only when it serves the selected work, 
 
 When a maintained project guide already explains setup, a service heading and a direct link to its relevant section can replace repeated instructions above the variables. Short inline comments still help with material details the guide does not cover. Without a suitable guide, the template retains the concise setup instructions readers need.
 
-An existing template can be renamed to `.env.example` when that makes setup clearer; deliberate service- or mode-specific names can still serve their purpose. A proposed rename checks loader behavior, competing paths and Git protection, and includes permitted README/setup-reference updates. References owned outside env's scope are identified for follow-up.
+An existing template can be renamed to `.env.example` when that makes setup clearer. Deliberate service- or mode-specific names can still serve their purpose. A proposed rename checks loader behavior, competing paths and Git protection, and includes permitted README/setup-reference updates. References owned outside env's scope are identified for follow-up.
 
 You can explicitly request the same comment cleanup in existing ignored, untracked local env files with a known loader. The approved edits preserve their keys, values, loading behavior and permissions, and stay outside commits.
 
