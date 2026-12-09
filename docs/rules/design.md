@@ -18,6 +18,8 @@ Avoid introducing familiar defaults by habit: the same centered hero and card se
 
 Choose structure, typography and interaction for the actual content and user task. Switching automatically to cream-and-serif or dark-and-neon styling merely creates another repeated default.
 
+Choose how to present grouped facts instead of automatically joining them with dots. Use dots only when a compact inline summary is clearer than sentences, spacing, lists or aligned rows.
+
 Use hierarchy, alignment, spacing and typography to make importance and relationships clear. Let the content and primary task determine the composition, with decoration supporting them.
 
 Reuse established visual treatments for comparable messages, loading indicators and separators, with consistent placement and spacing. Meaning and hierarchy can justify different treatments; exact colors, icons and measurements remain project choices.
