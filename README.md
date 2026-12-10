@@ -30,117 +30,117 @@ You can install Agent Helm in Claude or Codex by following the [setup guide](htt
 
 ## When I use it
 
-Agent Helm has eleven commands that I use at different points during project development.
+Agent Helm has eleven commands for different stages of a project.
 
 ### Log
 
-When agents need project context, I want useful instructions waiting in `AGENTS.md` and `CLAUDE.md`. I use log to [keep that shared context up to date](https://agent-helm.myowin.dev/docs/commands/log.html), so I spend less time explaining the project in each new session.
+When new sessions keep asking for the same project context, use log to [keep `AGENTS.md` and `CLAUDE.md` up to date](https://agent-helm.myowin.dev/docs/commands/log.html).
 
 ```text
 Codex → $log    Claude → /log
 ```
 
-It reviews the project and existing instructions, then proposes updates to setup information, architecture and working agreements. I can accept all, choose changes or ask for revisions. It connects both agents to shared instructions while preserving custom content and decisions unless I approve a change.
+Log reviews the project and proposes updates to setup instructions, architecture and working agreements. Accept all changes, select individual updates or ask for revisions. Both agents share the same project instructions, and custom content and decisions stay in place unless you approve a change.
 
 ### Adopt
 
-I want agents to follow the same working rules across sessions. I use adopt to [add or update those rules](https://agent-helm.myowin.dev/docs/commands/adopt.html) for both Claude and Codex, instead of repeating how I want them to work.
+To give Claude and Codex the same working rules across sessions, use adopt to [add or update the project's rules](https://agent-helm.myowin.dev/docs/commands/adopt.html).
 
 ```text
 Codex → $adopt    Claude → /adopt
 ```
 
-It compares existing and bundled rules, then installs the shared local copies I approve. [Git](https://agent-helm.myowin.dev/docs/rules/git.html) and [Safety](https://agent-helm.myowin.dev/docs/rules/safety.html) stay paired for commits, publishing and consequential actions. I can also choose [Writing](https://agent-helm.myowin.dev/docs/rules/writing.html) for clear prose, [Design](https://agent-helm.myowin.dev/docs/rules/design.html) for responsive, accessible interfaces without repetitive AI patterns, and [Interaction](https://agent-helm.myowin.dev/docs/rules/interaction.html) for predictable controls, feedback and preferences. Plugin updates leave these copies unchanged until I review an update through adopt.
+Adopt compares existing and bundled rules, then installs the local copies you approve. [Git](https://agent-helm.myowin.dev/docs/rules/git.html) and [Safety](https://agent-helm.myowin.dev/docs/rules/safety.html) stay paired for commits, publishing and consequential actions. Optional rules include [Writing](https://agent-helm.myowin.dev/docs/rules/writing.html) for clear prose, [Design](https://agent-helm.myowin.dev/docs/rules/design.html) for responsive, accessible layouts and [Interaction](https://agent-helm.myowin.dev/docs/rules/interaction.html) for predictable controls, feedback and preferences. Local copies stay at their installed versions until you approve an update through adopt.
 
 ### Env
 
-As a project grows, its `.env` and `.gitignore` files can fall behind the code. I use env to [review configuration and Git ignore rules](https://agent-helm.myowin.dev/docs/commands/env.html), so required settings are clearer and private files have appropriate protection.
+As a project grows, its `.env` and `.gitignore` files can fall behind the code. Use env to [review configuration and Git ignore rules](https://agent-helm.myowin.dev/docs/commands/env.html), clarify required settings and help keep private files out of Git.
 
 ```text
 Codex → $env    Claude → /env
 ```
 
-It checks configuration use, possible secret exposure and ignore rules, then applies the fixes I approve. It can prepare a shareable template with placeholders and correct rules hiding files the project needs. Untracking files needs separate approval. The audit does not start the app or contact services, so it cannot prove credentials work.
+Env checks how the project uses settings, where secrets may be exposed and which files Git ignores. It can prepare a shareable template with placeholders and correct rules that hide files the project needs. Approve fixes before they are applied and approve any untracking separately. The audit examines files without starting the app, contacting services or verifying credentials.
 
 ### Test
 
-As a project grows, I want tests that protect its important behaviour and stay useful as the code changes. I use test to [find missing protection and maintain existing tests](https://agent-helm.myowin.dev/docs/commands/test.html).
+As the code changes, use test to [find coverage gaps and keep existing tests useful](https://agent-helm.myowin.dev/docs/commands/test.html).
 
 ```text
 Codex → $test    Claude → /test
 ```
 
-It can review the whole project or follow changes since an earlier assessment, then prioritises missing cases and tests that need attention. I choose the tests and tooling changes before it starts. It runs the approved checks and reports what passed, failed or could not be verified.
+Test can review the whole project or follow changes since an earlier assessment, then prioritize its findings. Choose which tests and tooling changes to make before implementation. Test runs the approved checks and reports what passed, failed or remains unverified.
 
 ### Refactor
 
-After working with agents for a while, code can become harder to follow and maintain. I use refactor to [find worthwhile improvements](https://agent-helm.myowin.dev/docs/commands/refactor.html) while keeping the behaviour I already rely on.
+When code becomes hard to follow or change, use refactor to [find ways to make it easier to maintain](https://agent-helm.myowin.dev/docs/commands/refactor.html) while preserving existing behavior.
 
 ```text
 Codex → $refactor    Claude → /refactor
 ```
 
-It reviews code changes, the whole project or saved findings, then explains each improvement’s priority and risk. I choose the work and approve a plan before edits. It makes and checks the changes while preserving behaviour and existing test protection. Failed or postponed required checks keep the work pending.
+Refactor reviews code changes, the whole project or saved findings, then explains each proposal's priority and risk. Choose the work and approve the plan before edits begin. Refactor applies and checks the changes while preserving existing test protection. Work stays pending if a required check fails or is postponed.
 
 ### Polish
 
-When a page, component or document feels inconsistent, I use polish to [review its wording, appearance and behavior](https://agent-helm.myowin.dev/docs/commands/polish.html), so I can improve the experience while keeping the project's style.
+When a page, component or document feels inconsistent, use polish to [review its wording, appearance and behavior](https://agent-helm.myowin.dev/docs/commands/polish.html) while keeping the project's style.
 
 ```text
 Codex → $polish    Claude → /polish
 ```
 
-It discovers relevant Writing, Design and Interaction rules and custom standards for the scope I choose. I select optional groups and review concrete changes before approving fixes. It reports complete or partial coverage, identifies unverified behavior and applies and checks approved work without a ledger. At least one core rule must be included, and broken required or selected references stop the review.
+Polish finds relevant Writing, Design and Interaction rules and custom standards for the chosen scope. Select optional groups and review proposed fixes. The review requires at least one core rule and stops if a required or selected reference is broken. Polish reports complete or partial coverage and unverified behavior, then applies and checks approved fixes without keeping a ledger.
 
 ### Manifest
 
-The README helps people decide whether a project fits their needs and how to get started. I use manifest to [create or maintain that introduction](https://agent-helm.myowin.dev/docs/commands/manifest.html), so it reflects the project as it changes.
+A README helps readers decide whether a project fits their needs and how to get started. Use manifest to [write that introduction or bring it up to date](https://agent-helm.myowin.dev/docs/commands/manifest.html) as the project changes.
 
 ```text
 Codex → $manifest    Claude → /manifest
 ```
 
-It checks README claims against the project and proposes updates for me to review. I can use a standard layout or agree a custom one for a new README. Existing custom structure, voice and useful content are preserved, and I can accept selected changes or ask for revisions.
+Manifest checks README claims against the project and proposes updates. For a new README, choose a standard layout or agree on a custom one. Manifest preserves the structure, voice and useful content of an existing custom README. Accept selected changes or ask for revisions.
 
 ### Legal
 
-When a project needs to explain how it handles data or what terms apply, I use legal to [prepare and maintain the relevant documents](https://agent-helm.myowin.dev/docs/commands/legal.html). I want drafts grounded in what the project actually does.
+When a project needs to explain how it handles data or what terms apply, use legal to [draft or update the relevant documents](https://agent-helm.myowin.dev/docs/commands/legal.html) based on what the project does.
 
 ```text
 Codex → $legal    Claude → /legal
 ```
 
-It reviews source, existing documents and confirmed facts, then asks essential missing questions together. I see exact changes and proposed results before choosing Write and commit or Cancel. New documents appear once in full; I can type corrections or request uncommitted drafts. Exact content and commit approval remain required with auto-commit enabled. Drafting does not establish legal compliance.
+Legal reviews source, existing documents and confirmed facts, then asks for essential missing information together. Review exact edits or full drafts of new documents before choosing **Write and commit** or **Cancel**. You can submit corrections or request uncommitted drafts. Committing requires approval of the exact content and the commit even with auto-commit enabled. Legal compliance remains unassessed.
 
 ### Normalize
 
-Consistent commit messages make a project’s history easier to follow. I use normalize to [review and correct those messages](https://agent-helm.myowin.dev/docs/commands/normalize.html) when they no longer explain the changes clearly or follow the project’s conventions.
+When commit messages make changes hard to understand or stray from project conventions, use normalize to [review and correct those messages](https://agent-helm.myowin.dev/docs/commands/normalize.html).
 
 ```text
 Codex → $normalize    Claude → /normalize
 ```
 
-It offers read-only review or coordinates readiness for a rewrite, then proposes exact messages and their branch, tag and commit-ID effects. After my rewrite approval, it verifies a backup outside the checkout, rewrites all affected local branches and checks the result. Tags stay fixed; other clones need coordination. [Ship](https://agent-helm.myowin.dev/docs/commands/ship.html#publish-normalized-history) handles later publication with separate approval.
+Choose a read-only review or coordinate readiness for a rewrite. Normalize shows the proposed messages and effects on branches, tags and commit IDs. After you approve the rewrite, it verifies a backup outside the checkout, rewrites all affected local branches and checks the result. Tags stay fixed, and other clones need coordination. [Ship](https://agent-helm.myowin.dev/docs/commands/ship.html#publish-normalized-history) handles publication with separate approval.
 
 ### Ship
 
-Publishing changes involves checks and decisions that are easy to miss when handled differently each time. I use ship to [follow a consistent publication process](https://agent-helm.myowin.dev/docs/commands/ship.html), with a clear view of what I am approving.
+When changes are ready to share, use ship to [verify the source and destination before publishing](https://agent-helm.myowin.dev/docs/commands/ship.html) and see exactly what needs approval.
 
 ```text
 Codex → $ship    Claude → /ship
 ```
 
-It reviews changes and destinations, runs required checks, then pushes or opens pull requests after I approve. After a direct push, required validation must pass before it continues. I can choose other branches to update independently. Each push needs approval; pull requests stay open for review. On main or master, it can offer a separately approved release once changes are integrated and ready.
+Ship runs required checks before a push or pull request handoff. Approve each push separately. After a direct push, required validation must pass before ship continues. Further branch updates are optional and independent. Pull requests stay open for review. On main or master, ship can offer a release for separate approval once changes are integrated and ready.
 
 ### Archive
 
-Old projects can become difficult to run as tools change and setup details are forgotten. I use archive to [prepare a recovery kit](https://agent-helm.myowin.dev/docs/commands/archive.html) that preserves useful source, setup and data for returning to the project later.
+Before setting a project aside, use archive to [prepare a recovery kit](https://agent-helm.myowin.dev/docs/commands/archive.html) that preserves useful source, setup details and data for a later return.
 
 ```text
 Codex → $archive    Claude → /archive
 ```
 
-We agree what I need to recover. It then reviews the project, helps restore and freeze the setup, and prepares useful API materials and recovery instructions. I approve each phase’s report and its planned operations. It records the local kit’s recovery limits. I use [ship](https://agent-helm.myowin.dev/docs/commands/ship.html#publish-an-archive-backup) separately to approve and verify a private backup.
+Agree on what needs to be recoverable. Archive reviews the project, helps restore and freeze the setup, and prepares API materials and recovery instructions. Approve each phase's report and planned operations. Archive records what the local kit can and cannot recover. Use [ship](https://agent-helm.myowin.dev/docs/commands/ship.html#publish-an-archive-backup) to approve publication of a private backup and verify it separately.
 
 <span id="help-me-improve-it"></span>
 
